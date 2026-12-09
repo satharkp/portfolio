@@ -1,22 +1,9 @@
 import netmagic from "../assets/netmagic.png";
-import fintrack from "../assets/fintrack.png";
 import knaqk from "../assets/knaqk.png";
 import qrOrdering from "../assets/qr-ordering.png";
 import pallet from "../assets/pallet.png";
-import luxedent from "../assets/luxedent.png";
-import luxhospital from "../assets/luxhospital.png";
 
 const projects = [
-  {
-    title: "WoodNest – 3D Pallet Furniture",
-    badge: "3D Interactive",
-    description:
-      "An interactive 3D web application built with Three.js and React. Features dynamic 3D model visualization with scroll-driven assembly animations to showcase eco-conscious reclaimed pallet furniture.",
-    tech: ["React.js", "Three.js", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/satharkp/Pallet",
-    live: "https://pallet-gamma.vercel.app/",
-    img: pallet,
-  },
   {
     title: "QR Ordering System",
     badge: "Full Stack",
@@ -25,47 +12,29 @@ const projects = [
     tech: ["React", "Node.js", "Socket.io", "Tailwind CSS"],
     github: "https://github.com/satharkp/qr-menu-frontend",
     live: "https://qr-menu-frontend-eta.vercel.app/",
+    tone: "jade",
+    details: [
+      { label: "Navigation", x: 0, y: 48, scale: 2.5 },
+      { label: "Sales totals", x: 55, y: 87, scale: 2.15 },
+    ],
+    caption: "QR ordering, kitchen tracking and a cashier dashboard for restaurants.",
     img: qrOrdering,
   },
   {
-    title: "FINTRACK – Income & Expense Tracker (MERN)",
-    badge: "MERN Stack",
+    title: "WoodNest – 3D Pallet Furniture",
+    badge: "3D Interactive",
     description:
-      "A full-stack income and expense tracker with JWT authentication, role-based APIs, analytics, and CSV export. Deployed using MongoDB Atlas, Vercel, and Render.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    github: "https://github.com/satharkp/expense-frontend",
-    live: "https://expense-frontend-five-rouge.vercel.app",
-    img: fintrack,
-  },
-  {
-    title: "LuxeDent – Premium Dental Clinic",
-    badge: "Client Work",
-    description:
-      "A modern healthcare frontend web application developed as freelance client work. Built with clean editorial typography, treatment catalogs, doctor profiles, and appointment consultation booking.",
-    tech: ["React.js", "Tailwind CSS", "Freelance (Frontend)"],
-    github: "https://github.com/satharkp/dental5",
-    live: "https://dental5-psjj.vercel.app/",
-    img: luxedent,
-  },
-  {
-    title: "LuxHospital – Healthcare Platform",
-    badge: "Client Work",
-    description:
-      "A premium hospital and medical clinic frontend web application developed for freelance client work, featuring department overviews, doctor directory, patient resources, and interactive appointment booking.",
-    tech: ["React.js", "Tailwind CSS", "Freelance (Frontend)"],
-    github: "https://github.com/satharkp/dental4",
-    live: "https://dental4-seven.vercel.app/",
-    img: luxhospital,
-  },
-  {
-    title: "NetMagic – Freelance Web App",
-    badge: "Client Work",
-    description:
-      "A responsive React web application developed for a real client, focusing on clean UI and usability.",
-    tech: ["React.js", "CSS"],
-    github: "https://github.com/satharkp/Newpro",
-    live: "https://newpro-indol.vercel.app",
-    img: netmagic,
+      "An interactive 3D web application built with Three.js and React. Features dynamic 3D model visualization with scroll-driven assembly animations to showcase eco-conscious reclaimed pallet furniture.",
+    tech: ["React.js", "Three.js", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/satharkp/Pallet",
+    live: "https://pallet-gamma.vercel.app/",
+    tone: "oak",
+    details: [
+      { label: "Wordmark", x: 49, y: 46, scale: 1.55 },
+      { label: "Quote button", x: 100, y: 0, scale: 3.0 },
+    ],
+    caption: "Reclaimed pallet furniture that assembles as you scroll.",
+    img: pallet,
   },
   {
     title: "KNAQK – Web Application",
@@ -75,7 +44,29 @@ const projects = [
     tech: ["React.js", "CSS"],
     github: "https://github.com/satharkp/Knaqk",
     live: "https://knaqk.vercel.app/",
+    tone: "amber",
+    details: [
+      { label: "Light study", x: 50, y: 15, scale: 2.35 },
+      { label: "Wordmark", x: 50, y: 45, scale: 2.15 },
+    ],
+    caption: "A responsive React website for KNAQK’s lighting business.",
     img: knaqk,
+  },
+  {
+    title: "NetMagic – Freelance Web App",
+    badge: "Client Work",
+    description:
+      "A responsive React web application developed for a real client, focusing on clean UI and usability.",
+    tech: ["React.js", "CSS"],
+    github: "https://github.com/satharkp/Newpro",
+    live: "https://newpro-indol.vercel.app",
+    tone: "slate",
+    details: [
+      { label: "Headline", x: 6, y: 42, scale: 2.25 },
+      { label: "Contact links", x: 5, y: 80, scale: 2.6 },
+    ],
+    caption: "A freelance website for an IT services business.",
+    img: netmagic,
   },
 ];
 
