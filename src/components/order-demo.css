@@ -1,0 +1,73 @@
+.order-demo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  padding: 26px 5% 20px;
+  color: #153731;
+  background:
+    radial-gradient(#ffffff14 1px, transparent 1px) 0 0 / 15px 15px,
+    linear-gradient(135deg, #24685d, #0c3833);
+}
+.order-demo .ticket {
+  width: min(100%, 360px);
+  padding: 21px 6% 24px;
+  background: #fffbee;
+  position: relative;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 16px 36px #08241e59;
+}
+.order-demo .ticket::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+  background: linear-gradient(135deg, #fffbee 50%, transparent 50%) 0 0 / 12px 12px,
+    linear-gradient(-135deg, #fffbee 50%, transparent 50%) 0 0 / 12px 12px;
+}
+.order-demo :is(.ticket-header, .ticket-title, .ticket-item, .ticket-total, .quantity) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-demo .ticket-header, .order-demo .ticket-title span {
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  color: #265f54;
+}
+.order-demo .ticket-progress {
+  display: flex;
+  gap: 5px;
+  margin: 9px 0 16px;
+}
+.order-demo .ticket-progress i { flex: 1; height: 3px; background: #dadfd4; }
+.order-demo .ticket-progress .filled { background: #197460; }
+.order-demo .ticket-title { padding-bottom: 14px; border-bottom: 1px dashed #a0afa0; }
+.order-demo h3 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.04em; line-height: 1.2; }
+.order-demo .ticket-item { min-height: 68px; font-size: 15px; font-weight: 600; }
+.order-demo .quantity { font: 500 15px var(--mono); gap: 9px; }
+.order-demo .quantity button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #86a79a;
+  border-radius: 6px;
+}
+.order-demo .quantity button:disabled { opacity: .4; cursor: default; }
+.order-demo .quantity button:hover:enabled { background: #d6eee4; }
+.order-demo .ticket-total { border-top: 1px dashed #a0afa0; padding: 14px 0 18px; font: 500 14px var(--mono); }
+.order-demo .ticket-total strong { font-size: 18px; }
+.order-demo .run {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 7px;
+  background: #115e51;
+  color: white;
+  font-weight: 650;
+  gap: 9px;
+}
+.order-demo .run:hover { background: #093f37; }
+.order-demo button:focus-visible { outline-color: #ad3a10; }
+.order-demo > p { text-align: center; margin: 20px 0 0; font-size: 12px; color: #d9f1e5; }

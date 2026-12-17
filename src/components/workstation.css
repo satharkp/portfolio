@@ -1,0 +1,196 @@
+.workstation {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  justify-self: center;
+  width: min(94%, 530px);
+  aspect-ratio: 1;
+}
+.machine {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(6px 16px 12px #34261223);
+  user-select: none;
+  pointer-events: none;
+}
+.workstation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 74% -6% -6%;
+  background: radial-gradient(ellipse, #39281280 0%, #51341440 45%, transparent 69%);
+  transform: rotate(1deg);
+}
+.dark .machine { filter: brightness(.84) drop-shadow(0 14px 18px #0007); }
+.glass {
+  position: absolute;
+  left: 16.9%;
+  top: 7.6%;
+  width: 59%;
+  height: 44.5%;
+  border-radius: 48% 37% 39% 44% / 10% 10% 9% 10%;
+  clip-path: inset(0 round 11% 9% 8% 9% / 21% 16% 18% 15%);
+  transform: rotate(-.55deg);
+  overflow: hidden;
+  background: #10130f;
+  color: #ffb865;
+  font: 500 3.1cqw/1.25 var(--mono);
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 10% 8% at 12% 8%, #ffffff62, transparent),
+    linear-gradient(142deg, #ffffff1a, transparent 30%),
+    radial-gradient(ellipse at center, transparent 51%, #0707049e 83%),
+    repeating-linear-gradient(transparent 0 1.75px, #0d0b0442 2px 3px);
+  box-shadow: inset 0 0 3cqw 1cqw #070805;
+  border-radius: inherit;
+}
+.glass:focus-within { box-shadow: inset 0 0 0 3px #ffab42; }
+.glass button:focus-visible { outline: 2px solid #fffde9; outline-offset: -3px; }
+.boot { width: 100%; height: 100%; position: relative; background: #ffac57; }
+.boot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: grayscale(1) contrast(1.22);
+  mix-blend-mode: multiply;
+  transition: transform .48s var(--ease);
+}
+.boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#1713066b .55px, transparent .85px);
+  background-size: 2.4px 2.4px;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3cqw;
+  padding: 1.2cqw 2.4cqw;
+  font: 500 2.7cqw/1.25 var(--mono);
+  letter-spacing: -.015em;
+  transition: background-color .2s, transform .25s;
+  position: absolute;
+  bottom: 10%;
+  left: 9%;
+  background: #15120cf5;
+  color: #ffba68;
+  border: 1px solid #ffb55e;
+  white-space: nowrap;
+  z-index: 1;
+}
+.prompt svg { width: 2.7cqw; height: 2.7cqw; }
+.boot:is(:hover,:focus-visible) .prompt { color: #15120c; background: #ffbf6b; }
+.boot:hover img { transform: scale(1.04); }
+.power { position: absolute; left: 76%; top: 67%; width: 7.5%; height: 7.5%; }
+.power:hover { background: radial-gradient(#ffed8f66, transparent 70%); }
+@media (prefers-reduced-motion:no-preference) {
+  .os-view > div, .terminal, .boot { animation: scan-in .27s ease-out; }
+  @keyframes scan-in { from { opacity: .15; filter: brightness(2); } }
+}
+
+/* The working area uses the monitor's aspect ratio at every screen size. */
+.terminal {
+  display: grid;
+  height: 100%;
+  padding: 1.7cqw 3.7cqw 2.6cqw;
+  grid-template-rows: 8cqw 1fr 8.3cqw;
+  gap: 1.2cqw;
+  font-size: 2.7cqw;
+  line-height: 1.3;
+  color: #ffbc74;
+  text-shadow: 0 0 1cqw #ffb86533;
+  background: radial-gradient(ellipse, #2c2014, #0d0d09);
+  outline: none;
+}
+.glass:has(.terminal)::after {
+  background: repeating-linear-gradient(transparent 0 1.8px, #0001 2px 3px);
+  box-shadow: inset 0 0 2cqw .3cqw #070805;
+}
+.terminal svg { width: 3.4cqw; height: 3.4cqw; }
+.terminal-bar, .terminal-bar span, .terminal button, .terminal a, .command-line {
+  display: flex;
+  gap: 1.25cqw;
+  align-items: center;
+}
+.terminal-bar { justify-content: space-between; border-bottom: 1px solid #ffbd734a; padding-left: 1.4cqw; }
+.terminal-bar span, .os-back { color: #ffda99; font-size: 3cqw; }
+.terminal-bar button { height: 100%; }
+.os-close, .command-line button { width: 7cqw; }
+.terminal button:hover, .terminal a:hover { background: #ffb865; color: #16110b; text-shadow: none; }
+.terminal :is(button, a):focus-visible { outline: 1px dashed #ffe2b7; outline-offset: -1px; }
+.os-view { min-height: 0; }
+.os-grid {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 1fr);
+  gap: .8cqw;
+}
+.os-grid button {
+  padding-left: 1.4cqw;
+  justify-content: flex-start;
+  border: 1px solid #ffbf6f3d;
+  border-radius: .6cqw;
+  background: #ffc26409;
+  letter-spacing: -.04em;
+}
+.os-grid svg { width: 3cqw; height: 3cqw; }
+.os-grid small { font-size: 2cqw; opacity: .82; }
+.os-result {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 0 1cqw;
+  height: 100%;
+  gap: .7cqw;
+}
+.os-result strong { font-size: 3.4cqw; color: #ffe3b4; font-weight: 500; }
+.os-result a {
+  color: #16110b;
+  background: #ffb865;
+  font-size: 2.55cqw;
+  padding: 1.25cqw 2cqw;
+  margin-top: .6cqw;
+}
+.os-result a:hover { background: #ffe0a2; }
+.command-line { padding-left: 1.4cqw; background: #0c0906; border: 1px solid #ffbc7461; }
+.command-line:focus-within { border-color: #ffb865; }
+.command-line input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  font: inherit;
+  background: transparent;
+  color: #ffe2b4;
+}
+.command-line input::placeholder { color: #ebc293b8; }
+.command-line input[aria-invalid="true"]::placeholder { color: #ff9866; }
+.command-line button { height: 100%; }
+@container (max-width: 450px) {
+  .prompt { font-size: 3.35cqw; left: 7%; padding-inline: 1.7cqw; }
+  .glass {
+    transition: transform .3s var(--ease), border-radius .3s, box-shadow .3s;
+    transform-origin: 40% 23%;
+  }
+  .glass:has(.terminal) {
+    transform: scale(1.58);
+    border-radius: 6%;
+    clip-path: none;
+    box-shadow: 0 0 0 2px #2c251a, 0 0 0 5px #e1cdb1, 0 8px 16px #16120e60;
+  }
+  .glass:has(.terminal) + .power { display: none; }
+  .terminal { padding: .5cqw 2cqw 2cqw; gap: 1cqw; font-size: 2.95cqw; }
+  .os-grid button { padding-left: 1.5cqw; }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 40" width="620" height="200" color="#1c1c19">
+  <title>Abdul Sathar KP — AS</title>
+  <g id="computer">
+    <path fill="currentColor" d="M5 1h30v3h3v26h-3v3H23v3h8v3H9v-3h8v-3H5v-3H2V4h3z"/>
+    <path fill="#ff591f" d="M6 5h28v21H6z"/>
+    <path fill="#1c1c19" d="M12 10h4v5h-4zm12 0h4v5h-4zm-12 7h4v2h8v-2h4v3h-3v2H15v-2h-3z"/>
+    <path fill="#ff591f" d="M28 28h5v2h-5z"/>
+  </g>
+  <g id="letters" fill="currentColor">
+    <path id="initial-a" fill-rule="evenodd" d="M46 36V12h4V8h4V4h12v4h4v4h4v24h-9V26H55v10zm9-17h10v-7H55z"/>
+    <path id="initial-s" d="M82 4h24v8H87v4h15v4h4v12h-4v4H78v-8h19v-5H82v-4h-4V8h4z"/>
+  </g>
+  <path id="cursor" fill="#ff591f" d="M110 29h12v7h-12z"/>
+</svg>

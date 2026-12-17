@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+  <title id="title">OxyFlo Roofing</title>
+  <desc id="desc">A technical illustration of three corrugated roof sheets alongside a diagram showing the path from Sanity Studio to the product catalogue and then to an enquiry.</desc>
+  <defs>
+    <radialGradient id="blueprint" cx=".7" cy=".37" r=".85">
+      <stop stop-color="#154d7a"/><stop offset=".6" stop-color="#0e3359"/><stop offset="1" stop-color="#091e39"/>
+    </radialGradient>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse" x="20" y="5">
+      <path d="M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100" stroke="#afd9ff" stroke-opacity=".068" stroke-width="1"/>
+      <path d="M0 100V0H100" fill="none" stroke="#bddfff" stroke-opacity=".22" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="enamel" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="414" y2="-170">
+      <stop stop-color="#ff501f"/><stop offset=".24" stop-color="#ff6328"/><stop offset=".57" stop-color="#ff7d43"/><stop offset=".79" stop-color="#ff581d"/><stop offset="1" stop-color="#fc4113"/>
+    </linearGradient>
+    <linearGradient id="aluminium" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="414" y2="-170">
+      <stop stop-color="#f0ece0"/><stop offset=".26" stop-color="#fffdf4"/><stop offset=".5" stop-color="#dce2e6"/><stop offset=".86" stop-color="#fffdf3"/><stop offset="1" stop-color="#cbcdd2"/>
+    </linearGradient>
+    <linearGradient id="slate" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="414" y2="-170">
+      <stop stop-color="#577390"/><stop offset=".24" stop-color="#7996b1"/><stop offset=".48" stop-color="#8da7c2"/><stop offset=".7" stop-color="#4e6985"/><stop offset="1" stop-color="#587591"/>
+    </linearGradient>
+    <linearGradient id="shading" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#001735" stop-opacity="0"/><stop offset=".43" stop-color="#001735" stop-opacity=".05"/><stop offset=".75" stop-color="#001735" stop-opacity=".53"/><stop offset="1" stop-color="#001735" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#fff" stop-opacity=".03"/><stop offset=".42" stop-color="#fff" stop-opacity=".34"/><stop offset=".61" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Each bay has a folded edge, a turned-down face and a shallow pressed bead. -->
+    <g id="bay" stroke-linejoin="round">
+      <path d="M10-12 23-6.55 33 13.85 62 26 476-148 447-160.15 437-180.55 424-186Z"/>
+      <path d="M10-12 23-6.55 437-180.55 424-186Z" fill="url(#ridge)"/>
+      <path d="M23-6.55 33 13.85 447-160.15 437-180.55Z" fill="currentColor" opacity=".47"/>
+      <path d="M33 13.85 38 15.95 452-158.05 447-160.15Z" fill="#071b28" opacity=".19"/>
+      <path d="M41 17.2 44 18.46 458-155.54 455-156.8Z" fill="currentColor" opacity=".62"/>
+      <path d="M10-12 424-186M23-6.55 437-180.55M41 17.2 455-156.8" fill="none" stroke="#fffeec" stroke-width="1.65" stroke-opacity=".47"/>
+      <path d="M0 0 10-12 23-6.55 33 13.85 62 26V32L33 19.85 23-.55 10-6 0 6Z" fill="currentColor"/>
+      <path d="M0 0 10-12 23-6.55 33 13.85 62 26" fill="none" stroke="#fff9e7" stroke-width="1.9" stroke-opacity=".74"/>
+    </g>
+    <g id="sheet">
+      <use xlink:href="#bay"/>
+      <use xlink:href="#bay" x="62" y="26"/>
+      <use xlink:href="#bay" x="124" y="52"/>
+      <use xlink:href="#bay" x="186" y="78"/>
+      <use xlink:href="#bay" x="248" y="104"/>
+      <use xlink:href="#bay" x="310" y="130"/>
+      <path d="M372 156 786-18V-12L372 162Z" fill="currentColor"/>
+      <path d="M372 156 786-18" fill="none" stroke="#fff9ed" stroke-opacity=".62" stroke-width="2"/>
+    </g>
+    <path id="shade" d="M10,-12 424,-186 437,-180.55 447,-160.15 466.75,-151.88 486,-160 499,-154.55 509,-134.15 528.75,-125.88 548,-134 561,-128.55 571,-108.15 590.75,-99.88 610,-108 623,-102.55 633,-82.15 652.75,-73.88 672,-82 685,-76.55 695,-56.15 714.75,-47.88 734,-56 747,-50.55 757,-30.15 786,-18 372,156 343,143.85 333,123.45 320,118 310,130 281,117.85 271,97.45 258,92 248,104 219,91.85 209,71.45 196,66 186,78 157,65.85 147,45.45 134,40 124,52 95,39.85 85,19.45 72,14 62,26 33,13.85 23,-6.55 10,-12Z" fill="url(#shading)"/>
+    <g id="cross" fill="none" stroke="#c6e6ff" stroke-width="2"><path d="M-12 0H12M0-12V12"/></g>
+    <path id="down" d="M0 0V42M-8 33 0 42 8 33" fill="none" stroke="#94c4e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <path fill="url(#blueprint)" d="M0 0H1440V810H0Z"/>
+  <path fill="url(#grid)" d="M0 0H1440V810H0Z"/>
+  <g opacity=".7">
+    <use xlink:href="#cross" x="44" y="44"/><use xlink:href="#cross" x="1396" y="44"/>
+    <use xlink:href="#cross" x="44" y="766"/><use xlink:href="#cross" x="1396" y="766"/>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#fffaf0">
+    <text x="89" y="225" font-size="129" font-weight="bold" letter-spacing="-5">OxyFlo</text>
+    <text x="99" y="306" font-size="42" font-weight="bold" letter-spacing="28">ROOFING</text>
+    <path d="M98 362H481" stroke="#8cbbdb" stroke-width="1.6" opacity=".8"/>
+    <path d="M98 362H179" stroke="#ff622e" stroke-width="6"/>
+    <g font-size="43" font-weight="500" letter-spacing="-1">
+      <text x="179" y="463">Sanity Studio</text>
+      <text x="179" y="573">Catalogue</text>
+      <text x="179" y="683">Enquiry</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#f6f5ed" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="123" cy="433" rx="21" ry="8"/>
+    <path d="M102 433V465C102 476 144 476 144 465V433M102 449C102 460 144 460 144 449"/>
+    <rect x="102" y="536" width="17" height="17" rx="2"/><rect x="127" y="536" width="17" height="17" rx="2"/>
+    <rect x="102" y="561" width="17" height="17" rx="2"/><rect x="127" y="561" width="17" height="17" rx="2"/>
+    <path stroke="#ff6c39" d="M99 663 148 644 132 690 122 673 99 663ZM122 673 148 644"/>
+  </g>
+  <use xlink:href="#down" x="123" y="483"/><use xlink:href="#down" x="123" y="590"/>
+
+  <!-- Projection lines and dimension marks -->
+  <g fill="none" stroke="#b7def8" stroke-width="1.6">
+    <path stroke-dasharray="9 8" opacity=".72" d="M544 234V609M958 64V416M1330 211V594M916 382V760"/>
+    <path opacity=".8" d="M530 209 920 45M517 204 582 231M900 37 963 64M1345 245 1389 226M1345 546 1389 527M1370 234V535M1346 554 1389 572M916 735 964 755M948 748 1373 569"/>
+    <path stroke-width="3" d="M530 198V220M920 34V56M1361 230 1379 238M1361 380 1379 388M1361 531 1379 539M947 737V758M1372 558V579"/>
+  </g>
+  <g transform="translate(544 568)" color="#102036" fill="url(#slate)">
+    <use xlink:href="#sheet"/><use xlink:href="#shade"/>
+  </g>
+  <g transform="translate(544 418)" color="#5c6876" fill="url(#aluminium)">
+    <use xlink:href="#sheet"/><use xlink:href="#shade"/>
+  </g>
+  <use xlink:href="#sheet" x="544" y="268" color="#9b1e0e" fill="url(#enamel)"/>
+  <g stroke="#d9edff" fill="none" stroke-width="1.6" opacity=".8" stroke-dasharray="8 8">
+    <path d="M544 274V415M544 424V565M916 430V574M916 580V724M1330 256V399M1330 406V549"/>
+  </g>
+</svg>

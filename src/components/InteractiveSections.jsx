@@ -1,55 +1,99 @@
-import { useState } from "react";
-import { ArrowUpRight, Copy, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import {
+  ArrowUpRight, Copy, Check, Braces, Atom, Box, CodeXml, Palette, Wind, Zap, MonitorSmartphone,
+  Server, Route, Network, KeyRound, Database, GitBranch, Github, Send, Layers, ShieldCheck,
+  Cable, Cloud, MapPin, Mail, PanelsTopLeft, Flame, CreditCard, Triangle, HardDrive, Terminal,
+} from "lucide-react";
+import Logo from "./Logo";
+import portrait from "../assets/profile.png";
 
 const perspectives = [
   {
     label: "Development",
-    title: "I build for clients and learn through the work.",
+    title: "I started in marketing. Now I build the sites.",
     paragraphs: [
-      "I’m a self-taught full-stack developer based in Kerala, currently taking on freelance web projects. I work with React, Node.js and MongoDB, and I’ve built everything from client websites to a QR ordering system that connects customers, kitchen staff and cashiers.",
-      "When a project asks for something outside my usual toolkit, I start with a small experiment. WoodNest gave me a reason to work with Three.js and explore how scrolling could show a piece of furniture coming together."
-    ]
+      "At Moscow7 Sports Apparels, I ran social campaigns and tracked how people responded. In 2024, I started learning to build web applications at Brototype in Ernakulam, working with MongoDB, Express, React and Node.js.",
+      "Since March 2025, I’ve worked as a freelance developer in Kerala. I build everything from product catalogues that clients can edit themselves to a restaurant system that keeps the kitchen and cashier in sync.",
+    ],
   },
   {
     label: "Design",
-    title: "I start with what someone came to do.",
+    title: "Sometimes the best interface gets out of the way.",
     paragraphs: [
-      "A diner scanning a QR code needs to get to the menu quickly. Someone looking at reclaimed furniture might want to slow down and see how the pieces fit together. Those two experiences call for different choices about layout, feedback and motion."
-    ]
+      "When someone scans a QR code at a restaurant, they want to order. The code already identifies the table, so the diner can go straight to choosing a meal. In the kitchen, the same order becomes a ticket for the staff.",
+      "WoodNest needed a different pace. I used Three.js so visitors can slow down and see how reclaimed pallets fit together as they scroll.",
+    ],
   },
   {
     label: "Marketing",
-    title: "My background in digital marketing still shapes how I build.",
+    title: "I still think about the next click.",
     paragraphs: [
-      "It taught me to look at a page from the visitor’s side. I think about what brought someone there, what questions they might have, and what would make the next step clear.",
-      "Some of my best starting points are a conversation with a client, a detail I notice on another site, or an example in the docs that makes me want to try something for myself."
-    ]
-  }
+      "Managing campaigns taught me to ask what a visitor needs before they get in touch. On a roofing site, that can mean browsing a product catalogue and making an enquiry. For a local IT business, a map and a WhatsApp link can be just as important.",
+      "That’s why my client work often includes the tools behind the website, from Sanity Studio for updating products to EmailJS for handling enquiries.",
+    ],
+  },
 ];
-const stack = {
-  Frontend:["JavaScript (ES6+)","React","Three.js","HTML5","CSS3","Tailwind CSS"],
-  Backend:["Node.js","Express","REST APIs","JWT authentication"],
-  "Database & tools":["MongoDB","Git","GitHub","Postman","VS Code"]
+
+const history = {
+  Work: [
+    ["Mar 2025 – Present", "Freelance Web Developer", "Self-employed", "I build and deploy client sites with React, Vite, Tailwind CSS and Vercel. Recent work includes a Sanity product catalogue for OxyFlo Roofing and customer enquiries for NetMagic Computers."],
+    ["Jul 2022 – May 2023", "Digital Marketing Executive", "Moscow7 Sports Apparels", "I managed social media campaigns and analysed their performance."],
+  ],
+  Education: [
+    ["Jan 2024 – Feb 2025", "MERN Stack Development", "Brototype · Ernakulam", "Self-learning program"],
+    ["Jun 2021 – Nov 2021", "Diploma in Digital Marketing", "Spyrosys DM and Software Testing · Ernakulam"],
+    ["2017 – 2019", "Computer Commerce", "VHSS Vallapuzha · Palakkad", "Higher Secondary Education · DHSE"],
+  ],
 };
 
+const stack = {
+  Frontend: [
+    ["JavaScript (ES6+)", <Braces />], ["React.js", <Atom />], ["Three.js", <Box />],
+    ["HTML5", <CodeXml />], ["CSS3", <Palette />], ["Tailwind CSS", <Wind />],
+    ["Vite", <Zap />], ["Responsive design", <MonitorSmartphone />],
+  ],
+  Backend: [
+    ["Node.js", <Server />], ["Express.js", <Route />], ["MongoDB", <Database />],
+    ["REST APIs", <Network />], ["CRUD", <HardDrive />], ["Socket.IO", <Cable />],
+    ["JWT", <KeyRound />], ["Role-based access", <ShieldCheck />],
+  ],
+  "CMS & tools": [
+    ["Sanity CMS", <Layers />], ["Sanity Studio", <PanelsTopLeft />],
+    ["Firebase", <Flame />], ["Cloudinary", <Cloud />], ["Git", <GitBranch />],
+    ["GitHub", <Github />], ["Postman", <Send />], ["VS Code", <Terminal />],
+  ],
+  Integrations: [
+    ["Vercel", <Triangle />], ["Render", <Server />], ["Razorpay (test)", <CreditCard />],
+    ["EmailJS", <Mail />], ["Google Maps", <MapPin />], ["WhatsApp", <MonitorSmartphone />],
+  ],
+};
+
+function Choices({ label, items, active, onSelect }) {
+  return (
+    <div className="choices" aria-label={label} role="group">
+      {items.map(item => (
+        <button key={item} aria-pressed={item === active} onClick={() => onSelect(item)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function AboutSection() {
-  const [index, setIndex] = useState(0);
-  const { title, paragraphs } = perspectives[index];
+  const [topic, setTopic] = useState("Development");
+  const { title, paragraphs } = perspectives.find(item => item.label === topic);
 
   return (
     <section id="about" className="section split">
       <div>
         <h2>About me<span>.</span></h2>
-        <div className="choices" aria-label="Choose a perspective" role="group">
-          {perspectives.map(({ label }, i) => (
-            <button key={label} aria-pressed={index === i} onClick={() => setIndex(i)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        <Choices label="Choose a perspective" items={perspectives.map(item => item.label)}
+          active={topic} onSelect={setTopic} />
+        <img className="headshot" loading="lazy" src={portrait} alt="Abdul Sathar KP" width="640" height="640" />
       </div>
       <div className="reading" aria-live="polite">
-        <div key={index} className="turn">
+        <div key={topic} className="turn">
           <p className="statement">{title}</p>
           {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
@@ -58,29 +102,87 @@ export function AboutSection() {
   );
 }
 
-export function SkillsSection() {
-  const [group,setGroup]=useState("Frontend");
-  return <section id="skills" className="section split">
-    <div><h2>Skills<span>.</span></h2><div className="choices" role="group" aria-label="Choose skill group">{Object.keys(stack).map(name=><button key={name} aria-pressed={name===group} onClick={()=>setGroup(name)}>{name}</button>)}</div></div>
-    <div className="stack-panel" aria-live="polite">
-      <div className="stack-lines" aria-hidden="true"><i/><i/><i/></div>
-      <ul key={group} className="stack-grid">{stack[group].map((skill,i)=><li key={skill} style={{"--delay":i*45+"ms"}}>{skill}</li>)}</ul>
-    </div>
-  </section>;
+export function ExperienceSection() {
+  const [tab, setTab] = useState("Work");
+  return (
+    <section id="experience" className="section split">
+      <div>
+        <h2>Experience<span>.</span></h2>
+        <Choices label="Career or education" items={Object.keys(history)} active={tab} onSelect={setTab} />
+      </div>
+      <div aria-live="polite">
+        <ol key={tab} className="timeline turn">
+          {history[tab].map(([dates, role, place, detail]) => (
+            <li key={role}>
+              <span className="label">{dates}</span>
+              <h3>{role}</h3>
+              <strong>{place}</strong>
+              {detail && <p>{detail}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
 }
 
-export function ContactSection(){
-  const [message,setMessage]=useState("");
-  const email="satharkp292@gmail.com";
-  async function copy(){
-    try { await navigator.clipboard.writeText(email); setMessage("Email copied"); }
-    catch {setMessage("Select the email address to copy it.");}
+export function SkillsSection() {
+  const [group, setGroup] = useState("Frontend");
+  return (
+    <section id="skills" className="section split">
+      <div>
+        <h2>Skills<span>.</span></h2>
+        <Choices label="Choose skill group" items={Object.keys(stack)} active={group} onSelect={setGroup} />
+      </div>
+      <div className="stack-panel" aria-live="polite">
+        <ul key={group} className="stack-grid">
+          {stack[group].map(([skill, icon], i) => (
+            <li key={skill} style={{ "--delay": i * 35 + "ms" }}>
+              {icon}{skill}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function ContactSection() {
+  const [message, setMessage] = useState("");
+  const email = "satharkp292@gmail.com";
+
+  useEffect(() => {
+    if (!message) return;
+    const timeout = setTimeout(() => setMessage(""), 3000);
+    return () => clearTimeout(timeout);
+  }, [message]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMessage("Email copied");
+    } catch {
+      setMessage("Select the email address to copy it.");
+    }
   }
-  return <section id="contact" className="section contact-stage">
-    <div className="postmark" aria-hidden="true"><i/><i/><i/><ArrowUpRight/></div>
-    <h2>Get in touch<span>.</span></h2><p>Available for freelance projects, collaborations and full-time engineering roles.</p>
-    <div className="email-row"><a className="email" href={'mailto:'+email}>{email} <ArrowUpRight size={22}/></a><button aria-label="Copy email address" onClick={copy}>{message==="Email copied"?<Check/>:<Copy/>}</button></div>
-    <div role="status" className="copy-result">{message}</div>
-    <div className="links"><a href="https://github.com/satharkp">GitHub ↗</a><a href="https://www.linkedin.com/in/abdul-sathar-k-p-132424228">LinkedIn ↗</a><a href="./Abdul_Sathar_KP.pdf">Résumé ↗</a></div>
-  </section>;
+
+  return (
+    <section id="contact" className="section contact-stage">
+      <div className="postmark" aria-hidden="true"><Logo stacked /></div>
+      <h2>Let’s talk<span>.</span></h2>
+      <p>Open to freelance projects and full-time development roles.</p>
+      <div className="email-row">
+        <a className="email" href={"mailto:" + email}>{email} <ArrowUpRight size={22} /></a>
+        <button aria-label="Copy email address" onClick={copy}>
+          {message === "Email copied" ? <Check /> : <Copy />}
+        </button>
+      </div>
+      <div role="status" className="copy-result">{message}</div>
+      <div className="links">
+        <a href="https://github.com/satharkp">GitHub <ArrowUpRight size={16} /></a>
+        <a href="https://www.linkedin.com/in/abdul-sathar-k-p-132424228">LinkedIn <ArrowUpRight size={16} /></a>
+        <a href="./Abdul_Sathar_KP.pdf">My CV <ArrowUpRight size={16} /></a>
+      </div>
+    </section>
+  );
 }

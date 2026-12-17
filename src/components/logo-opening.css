@@ -1,0 +1,66 @@
+.logo-opening {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.logo-opening::before,
+.logo-opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.logo-opening::before {
+  background: var(--paper);
+  animation: uncover .34s 1.19s ease-in-out both;
+}
+.logo-opening::after {
+  background: radial-gradient(var(--rule) 1px, transparent 1.2px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse, transparent 8%, black 45%, transparent 80%);
+  animation: uncover .25s .91s both;
+}
+.logo-opening + header .signature .brand-mark { visibility: hidden; }
+.opening-mark {
+  width: min(64vw, 49vh, 350px);
+  z-index: 1;
+  animation: dock-logo .54s 1s cubic-bezier(.65,0,.15,1) both;
+}
+.opening-mark .brand-computer {
+  transform-origin: 20px 20px;
+  animation: screen-on .57s both;
+}
+.opening-mark .brand-a { animation: print-letter .13s .51s var(--ease) both; }
+.opening-mark .brand-s { animation: print-letter .13s .65s var(--ease) both; }
+.opening-mark .brand-cursor { animation: type-cursor 1s steps(1) both; }
+
+@keyframes screen-on {
+  0% { transform: translateX(42px) scale(.25,.05); }
+  15% { transform: translateX(42px) scale(1,.07); }
+  40% { transform: translateX(42px) scale(.97,1.07); }
+  55% { transform: translateX(42px) scale(1); animation-timing-function: var(--ease); }
+  100% { transform: translateX(0); }
+}
+@keyframes print-letter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes type-cursor {
+  0% { opacity: 0; }
+  45% { opacity: 1; transform: translateX(-64px); }
+  51% { transform: translateX(-32px); }
+  65% { transform: translateX(0); }
+  80% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+@keyframes uncover { to { opacity: 0; } }
+@keyframes dock-logo {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(var(--to-x),var(--to-y)) scale(var(--to-scale)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-opening { display: none; }
+  .logo-opening + header .signature .brand-mark { visibility: visible; }
+}

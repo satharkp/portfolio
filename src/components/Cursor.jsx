@@ -23,13 +23,11 @@ const Cursor = () => {
     const handleChange = (e) => setVisible(e.matches);
     mq.addEventListener("change", handleChange);
 
-    // If not a fine pointer, bail out early
-    if (!mq.matches) {
-      setVisible(false);
-      return () => mq.removeEventListener("change", handleChange);
-    }
+    return () => mq.removeEventListener("change", handleChange);
+  }, []);
 
-    setVisible(true);
+  useEffect(() => {
+    if (!visible) return;
 
     // ── Mouse tracking ──
     const onMove = (e) => {
@@ -68,13 +66,12 @@ const Cursor = () => {
     return () => {
       window.removeEventListener("mousemove", onMove);
       cancelAnimationFrame(rafRef.current);
-      mq.removeEventListener("change", handleChange);
       targets.forEach((el) => {
         el.removeEventListener("mouseenter", onEnter);
         el.removeEventListener("mouseleave", onLeave);
       });
     };
-  }, []);
+  }, [visible]);
 
   if (!visible) return null;
 
