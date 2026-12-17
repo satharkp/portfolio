@@ -104,7 +104,7 @@ function WorkEntry({ project, number, compact, open }) {
           )}
           {project.live && <a href={project.live}>Live site <ArrowUpRight size={15} /></a>}
           {project.github && <a href={project.github}>Source code <ArrowUpRight size={15} /></a>}
-          {!project.live && <button onClick={() => open("walkthrough")}>View walkthrough <ArrowUpRight size={15} /></button>}
+          {!project.github && <button onClick={() => open("walkthrough")}>View walkthrough <ArrowUpRight size={15} /></button>}
         </div>
       </div>
     </article>

@@ -34,6 +34,7 @@ const projects = [
   {
     title: "OxyFlo Roofing",
     shortName: "OxyFlo",
+    live: "https://www.oxyflo.in",
     badge: "Client work · CMS",
     description:
       "I built a responsive product catalogue with React and Sanity, added customer enquiries and deployed the site on Vercel. The team can update the catalogue through Sanity Studio.",
