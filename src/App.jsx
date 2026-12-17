@@ -1,3 +1,4 @@
+import useSmoothScroll from "./useSmoothScroll";
 import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowUp, ArrowUpRight, Download, Expand, Github,
@@ -137,6 +138,7 @@ function Work({ openProject }) {
 }
 
 export default function App() {
+  useSmoothScroll();
   const [viewing, setViewing] = useState(null);
   const openProject = (index, mode) => setViewing({ index, mode });
 
